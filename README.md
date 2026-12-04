@@ -18,8 +18,8 @@ with a hash-locked Django test environment.
 | Runtime   | ESM-only, ES2022                               |
 | Node.js   | 24.x (verified with 24.18.0)                   |
 | Alpine    | 3.14.x (verified with 3.14.9)                  |
-| htmx      | 2.0.x (verified with 2.0.10)                   |
-| Token CSS | Built from exact `0.2.0`; no runtime peer      |
+| htmx      | 2.0.x (verified with 2.0.11)                   |
+| Token CSS | Built from exact `0.2.1`; no runtime peer      |
 | CSS       | Modern browsers with custom properties/`:is()` |
 
 Install the toolkit:
@@ -29,7 +29,7 @@ pnpm add @global-torque/admin-toolkit@0.2.0
 ```
 
 The source manifest pins its build-time copy of
-`@global-torque/design-tokens` to the immutable `v0.2.0` GitHub release asset;
+`@global-torque/design-tokens` to the immutable `v0.2.1` GitHub release asset;
 it never builds or imports a private sibling as a fallback. The stable token
 artifact preserves the generated values and public imports used by the prior
 beta.3 build input. The published stylesheet contains the generated token CSS,
@@ -66,7 +66,7 @@ parse5, and axe checks to those render outputs as well as the neutral fixture.
 `fixtures/django-render-cases.json` separately commits one context and exact
 expected Django output for every catalog pattern. `pnpm run test:django` builds
 the current TypeScript catalog, creates an ignored package-local virtual
-environment when needed, installs Django 5.2.16 and its transitive dependencies
+environment when needed, installs Django 5.2.20 and its transitive dependencies
 from hash-pinned wheels, runs `pip check`, verifies the installed versions,
 loads every `djangoFixture` from the built catalog, and compares real Django
 output byte-for-byte. The lock includes `typing_extensions` for Python 3.10 and
