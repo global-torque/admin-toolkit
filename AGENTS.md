@@ -1,0 +1,13 @@
+# Repository guide
+
+## Ownership
+
+This package owns reusable browser behavior for Django administration, including Alpine.js and HTMX integration. Django server policy and complete application workflows belong to consuming applications such as `admin-web`.
+
+## Source map and contracts
+
+`src/htmx.ts` is the package entry point; `src/` contains reusable browser behavior, while `docs/`, `fixtures/`, and `scripts/` support documentation, examples, and package validation. `package.json` defines the public package surface. Keep browser helpers framework-boundary aware and do not move server-side authorization or business rules into this package.
+
+## Verification
+
+The assigned check role is `ts_vue_check`. Use Node and pnpm versions declared by `package.json` and `pnpm-lock.yaml` (`pnpm@10.33.0`). Non-mutating checks include `pnpm run lint`, `pnpm run format:check`, and `pnpm run typecheck`. `pnpm run build` runs `node scripts/build.mjs`, removes `dist/`, emits TypeScript output, and writes styles. `pnpm run test:run` runs `test:django`, which invokes that build before its tests. Treat build and test as generated-output-changing checks; run them only when their local effects are understood and authorized. `pnpm run browser:install` downloads browsers and is not a check.
