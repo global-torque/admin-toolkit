@@ -6,7 +6,7 @@ This package owns reusable browser behavior for Django administration, including
 
 ## Source map and contracts
 
-`src/htmx.ts` is the package entry point; `src/` contains reusable browser behavior, while `docs/`, `fixtures/`, and `scripts/` support documentation, examples, and package validation. `package.json` defines the public package surface. Keep browser helpers framework-boundary aware and do not move server-side authorization or business rules into this package.
+`src/index.ts` is the package-root entry and maps to `dist/index.js`; `package.json` also exposes named feature subpaths, such as `./htmx` for `src/htmx.ts`. `src/` contains reusable browser behavior, while `docs/`, `fixtures/`, and `scripts/` support documentation, examples, and package validation. Keep browser helpers framework-boundary aware and do not move server-side authorization or business rules into this package.
 
 ## Verification
 
