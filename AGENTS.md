@@ -4,6 +4,10 @@
 
 This package owns reusable browser behavior for Django administration, including Alpine.js and HTMX integration. Django server policy and complete application workflows belong to consuming applications such as `admin-web`.
 
+## Applicable skills
+
+Before planning, implementation, testing, or review of relevant work, load and apply matching skills in your own session. Use `open-source-quality-steward` for reusable package or public API work, `playwright` for Playwright checks, and `python-pro` only for `scripts/render-django-fixtures.py`.
+
 ## Source map and contracts
 
 `src/index.ts` is the package-root entry and maps to `dist/index.js`; `package.json` also exposes named feature subpaths, such as `./htmx` for `src/htmx.ts`. `src/` contains reusable browser behavior, while `docs/`, `fixtures/`, and `scripts/` support documentation, examples, and package validation. Keep browser helpers framework-boundary aware and do not move server-side authorization or business rules into this package.
