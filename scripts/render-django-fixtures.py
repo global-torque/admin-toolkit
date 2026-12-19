@@ -10,7 +10,7 @@ from typing import Any
 import django
 from django.conf import settings
 
-EXPECTED_DJANGO_VERSION = "5.2.16"
+EXPECTED_DJANGO_VERSION = "5.2.20"
 
 
 def fail(message: str) -> None:
