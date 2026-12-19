@@ -701,7 +701,7 @@ function validateManifest(root, options) {
       .readFileSync(workspacePath, 'utf8')
       .replaceAll('\r\n', '\n');
     const expectedWorkspace = WORKSPACE_OVERRIDE_PACKAGES.has(manifest.name)
-      ? /^packages:\n {2}- \.\noverrides:\n {2}'js-yaml@\^4': 4\.3\.2\n {2}'fast-uri@\^3': 3\.1\.9\n {2}'brace-expansion@\^1': 1\.1\.21\n {2}'brace-expansion@\^5': 5\.0\.12\n$/
+      ? /^packages:\n {2}- \.\noverrides:\n {2}'js-yaml@\^4': 4\.3\.2\n {2}'fast-uri@\^3': 3\.1\.9\n {2}'brace-expansion@\^1': 1\.1\.21\n {2}'brace-expansion@\^5': 5\.0\.12\n {2}'cross-spawn@\^7': 7\.1\.2\n {2}'source-map-js@\^1': 1\.3\.0\n {2}'minimatch@\^10': 11\.0\.13\n {2}'minimatch@10\.2\.3': 11\.0\.13\n$/
       : /^packages:\n {2}- \.\n?$/;
     if (!expectedWorkspace.test(workspace)) {
       throw new Error(
