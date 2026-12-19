@@ -22,7 +22,7 @@ const fixturesPath = path.join(
 const environmentDirectory = path.join(packageDirectory, '.django-venv');
 const environmentMarkerPath = path.join(environmentDirectory, '.ready.json');
 const bootstrapPython = process.env.PYTHON ?? 'python3';
-const expectedDjangoVersion = '5.2.16';
+const expectedDjangoVersion = '5.2.20';
 const expectedLockedRequirements = [
   {
     requirement: 'typing_extensions==4.16.0',
@@ -124,7 +124,7 @@ const installedVersions = JSON.parse(
   run(environmentPython, [
     '-c',
     `import importlib.metadata, json, sys
-expected = {"Django": "5.2.16", "asgiref": "3.11.1", "sqlparse": "0.5.5"}
+expected = {"Django": "5.2.20", "asgiref": "3.11.1", "sqlparse": "0.5.5"}
 if sys.version_info < (3, 11): expected["typing_extensions"] = "4.16.0"
 if sys.platform == "win32": expected["tzdata"] = "2026.3"
 print(json.dumps({name: importlib.metadata.version(name) for name in expected}, sort_keys=True))`,
