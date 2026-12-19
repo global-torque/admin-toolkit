@@ -10,7 +10,7 @@ Before planning, implementation, testing, or review of relevant work, load and a
 
 ## Framework documentation
 
-For Alpine.js or htmx integration decisions, every role, including architecture and review roles, must read the relevant [Alpine.js documentation](https://alpinejs.dev/) and [htmx documentation](https://htmx.org/docs/) and inspect matching package source. Verify against the versions declared and resolved by `package.json` and `pnpm-lock.yaml` (currently `alpinejs@3.14.9` and `htmx.org@2.0.11`); this package owns browser adapters, not host application workflows.
+For Alpine.js or htmx integration decisions, every role, including architecture and review roles, must read the relevant Alpine.js documentation and htmx documentation and inspect matching package source. Verify against the versions declared and resolved by `package.json` and `pnpm-lock.yaml` (currently `alpinejs@3.14.9` and `htmx.org@2.0.11`); this package owns browser adapters, not host application workflows.
 
 ## Source map and contracts
 
@@ -19,3 +19,19 @@ For Alpine.js or htmx integration decisions, every role, including architecture 
 ## Verification
 
 The assigned check role is `ts_vue_check`. Use Node and pnpm versions declared by `package.json` and `pnpm-lock.yaml` (`pnpm@10.33.0`). Non-mutating checks include `pnpm run lint`, `pnpm run format:check`, and `pnpm run typecheck`. `pnpm run build` runs `node scripts/build.mjs`, removes `dist/`, emits TypeScript output, and writes styles. `pnpm run test:run` runs `test:django`, which invokes that build before its tests. Treat build and test as generated-output-changing checks; run them only when their local effects are understood and authorized. `pnpm run browser:install` downloads browsers and is not a check.
+
+## Agent responsibilities
+
+Resolve agents and skills by ID through OpenCode discovery. Read references relative to the loaded skill's base directory.
+
+| Step or responsibility | Agent source |
+| --- | --- |
+| Primary-owned steps and decisions | `primary`: [AGENTS.md](./AGENTS.md) |
+| Research report required before complexity assessment | `scout` |
+| Approved review remediation | `fixer` |
+| Specialist review (optional) | `review` |
+| Independent report synthesis | `review-consensus` |
+| Repository verifications | `ts_vue_check` |
+| Execute required checks | `ts_vue_check` |
+| Review-fix verification only | `verify` |
+| Test-value review | `test-value-review` |
